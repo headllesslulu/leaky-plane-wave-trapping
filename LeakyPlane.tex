@@ -1,0 +1,458 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.04in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{173D51}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+  pdftitle={Bound states on locally deformed planes at every attractive coupling}]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\scshape Bound states on locally deformed planes}
+\fancyhead[R]{\footnotesize\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\allowdisplaybreaks[1]
+\clubpenalty=10000
+\widowpenalty=10000
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ess}{\mathrm{ess}}
+\newcommand{\disc}{\mathrm{disc}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries\color{ink} Bound states on locally deformed planes\\[4pt]
+  at every attractive coupling\par}
+\end{center}
+\begin{abstract}
+We prove that every nonzero compactly supported $C^2$ graph deformation
+of a plane in $\R^3$ supports a bound state for every attractive
+surface $\delta$-interaction. The proof uses conformal coordinates
+to test the single-layer operator at the bottom of the essential spectrum.
+On each straight line in the parameter plane, replacing chord length
+by arclength gives a lower bound with an exact averaging identity.
+Logarithmic cutoffs recover the flat threshold with vanishing absolute
+error. A family of chords passing over the deformation gives a fixed,
+strictly positive excess. We also give a lower bound on the binding
+energy and an exponential localization estimate. The argument also
+covers embedded topological planes with overhangs that are planar
+outside a compact set.
+\end{abstract}
+
+\section{The trapping question}
+
+For real $f\in C_c^2(\R^2)$ and $\beta\geq0$ write $h=\beta f$,
+$\Sigma=\{(w,h(w)):w\in\R^2\}$ and let $\sigma$ denote
+surface area on $\Sigma$. For $\alpha>0$ the Hamiltonian
+$H_{\alpha,\beta}=-\Delta-\alpha\delta_\Sigma$ in $L^2(\R^3)$ is defined by
+\begin{equation}\label{form}
+  q_{\alpha,\beta}[u]=\int_{\R^3}|\nabla u|^2\dd x
+  -\alpha\int_\Sigma |Tu|^2\dd\sigma,\qquad
+  u\in H^1(\R^3),
+\end{equation}
+where $T$ is the trace on $\Sigma$. A bound state below the continuum
+is a square-integrable eigenfunction of energy less than $-\alpha^2/4$.
+
+Exner asked when a curved surface binds at fixed coupling
+\cite[\S7.5]{Exner}. Exner, Kondej and Lotoreichik
+\cite[\S1.2, paragraph following Proposition 1.1]{EKL}
+posed the precise question for the graph of $\beta f$ with
+$f\ne 0$ and \emph{all} $\alpha,\beta>0$.
+Their Theorem~1.2 proves binding and gives asymptotics for small $\beta$
+at fixed $\alpha$. The strong-coupling result is recorded in their
+Proposition~1.1(ii). For a different class of surfaces with positive
+total Gauss curvature and a rotationally symmetric end, see
+Krej\v{c}i\v{r}\'{\i}k and K\v{r}\'{\i}\v{z}~\cite{KK}.
+
+\begin{theorem}\label{main}
+For every nonzero real $f\in C_c^2(\R^2)$ and every
+$\alpha,\beta>0$,
+\[
+  \inf\sigma(H_{\alpha,\beta})<-\frac{\alpha^2}{4}
+    =\inf\sigma_{\ess}(H_{\alpha,\beta}).
+\]
+In particular $\sigma_{\disc}(H_{\alpha,\beta})\neq\varnothing$.
+\end{theorem}
+
+The argument adapts the conformal change of variables and variational
+comparison used for a planar Neumann problem in~\cite{HS}. Here the
+comparison is between two positive kernels. The Neumann gradient
+estimate plays no role in the proof.
+
+\section{A variational criterion at the threshold}
+
+The trace term in \eqref{form} is infinitesimally form bounded with
+respect to the free Laplacian. Indeed, apply the one-dimensional estimate
+$|v(t)|^2\leq\varepsilon\norm{v'}_2^2+\varepsilon^{-1}\norm{v}_2^2$
+on each vertical line, and use
+$\dd\sigma=\sqrt{1+|\nabla h|^2}\dd w$. This proves closedness and
+semiboundedness by the quadratic form perturbation theorem.
+
+The difference from the flat form is a compact form perturbation.
+Both trace terms in the difference may be restricted to a bounded
+horizontal disk containing the support of $h$. After a cutoff in a
+bounded cylinder containing the two graph patches, each trace is compact
+from $H^1(\R^3)$ to $L^2$ on its patch. This follows by flattening the
+graph, the $H^{1/2}$ trace theorem and compact embedding on
+a bounded disk. Thus the essential spectra agree by Weyl's theorem
+for relatively compact form perturbations. The flat operator separates
+into the free planar Laplacian and the transverse operator
+$-\mathrm d^2/\mathrm dt^2-\alpha\delta_0$. The latter has bottom
+$-\alpha^2/4$ with eigenfunction $e^{-\alpha|t|/2}$, as follows by
+completing the square with $v'+(\alpha/2)\operatorname{sgn}(t)v$.
+Consequently the essential spectrum in both cases is
+$[-\alpha^2/4,\infty)$.
+
+Set $\kappa=\alpha/2$, and define the Yukawa kernel and its surface form by
+\begin{equation}\label{yuk}
+ G_\kappa(r)=\frac{e^{-\kappa r}}{4\pi r},\qquad
+ \mathcal B_\kappa[\varphi]=
+ \iint_{\Sigma\times\Sigma}
+ G_\kappa(|P-Q|)\varphi(P)\varphi(Q)\dd\sigma(P)\dd\sigma(Q).
+\end{equation}
+We use real nonnegative $\varphi\in L^2(\Sigma)$ with compact support.
+
+\begin{lemma}\label{criterion}
+If $\mathcal B_\kappa[\varphi]>(2\kappa)^{-1}\norm{\varphi}_{L^2(\Sigma)}^2$
+for one such $\varphi$, then Theorem~\ref{main} holds for this surface
+and coupling.
+\end{lemma}
+\begin{proof}
+Write $\nu=\varphi\,\sigma$ and $A=-\Delta+\kappa^2$ in $\R^3$.
+The trace bound puts $\nu$ in $H^{-1}(\R^3)$, so $v=A^{-1}\nu$
+belongs to $H^1(\R^3)$. Then
+\[
+  B:=\norm{\nabla v}_2^2+\kappa^2\norm{v}_2^2
+   =\langle \nu,v\rangle=\langle\varphi,Tv\rangle
+   =\mathcal B_\kappa[\varphi].
+\]
+For the last identity, insert the heat kernel of the free
+Laplacian. With $\widehat{\nu}(\xi)=\int e^{-ix\cdot\xi}\dd\nu(x)$,
+Plancherel duality gives
+\begin{align*}
+ \langle\nu,A^{-1}\nu\rangle
+ &=\frac1{(2\pi)^3}\int_{\R^3}
+       \frac{|\widehat\nu(\xi)|^2}{|\xi|^2+\kappa^2}\dd\xi\\
+ &=\int_0^\infty e^{-\kappa^2 t}
+    \iint \frac{e^{-|P-Q|^2/(4t)}}{(4\pi t)^{3/2}}
+       \dd\nu(P)\dd\nu(Q)\dd t .
+\end{align*}
+The measure is finite and positive. Fourier inversion at each $t>0$
+and Tonelli's theorem justify the formula, and the $t$-integral is
+$G_\kappa(|P-Q|)$. Cauchy--Schwarz now gives
+\[
+  q_{\alpha,\beta}[v]+\kappa^2\norm v_2^2
+  = B-\alpha\norm{Tv}_2^2
+  \le B\left(1-\frac{\alpha B}{\norm\varphi_2^2}\right)<0 .
+\]
+The variational principle and the essential spectrum computation
+give the claim.
+\end{proof}
+
+\section{Global conformal coordinates}
+
+We identify $\R^2$ with $\C$. The physical graph coordinate is $w$,
+and $z$ will denote a conformal parameter.
+
+\begin{lemma}\label{chart}
+There is a $C^1$ diffeomorphism $X\colon\R^2\to\Sigma$ with continuous
+positive scale $a$ satisfying
+\begin{equation}\label{metric}
+  (DX)^T DX=a^2 I,\qquad \dd\sigma(X(z))=a(z)^2\dd z,\qquad
+  0<a_-\le a(z)\le a_+<\infty .
+\end{equation}
+For all sufficiently large $|z|$,
+\begin{equation}\label{end}
+   X(z)=(w(z),0),\qquad w(z)=z+O(|z|^{-1}),\qquad
+   a(z)=1+O(|z|^{-2}).
+\end{equation}
+In particular $a^{-1}-1\in L^2(\R^2,\mathrm dz)$.
+\end{lemma}
+\begin{proof}
+The graph metric $I+\nabla h\otimes\nabla h$ is $C^1$. By the
+Korn--Lichtenstein theorem it has local $C^1$ isothermal coordinates
+with nonsingular differential (the metric is locally H\"older).
+Choose the orientation given by $w$. The oriented transition maps
+are conformal, hence holomorphic. On the planar end the coordinate
+$w$ itself is conformal. Adding the point at infinity in the chart
+$1/w$ gives a compact Riemann surface homeomorphic to the sphere,
+since the graph is homeomorphic to the plane.
+
+By the genus-zero uniformization theorem this compact surface is
+biholomorphic to the Riemann sphere. Send the added point to infinity
+and take the inverse map on $\C$ as $X$. On the end its horizontal
+coordinate is holomorphic with a simple pole at infinity, so
+$w(z)=c z+c_0+O(1/z)$ with $c\ne0$. An affine change of parameter
+sets $c=1$ and $c_0=0$. Differentiating the Laurent series gives
+$a=|w'|=1+O(|z|^{-2})$ there. On the remaining compact set the
+scale is continuous and strictly positive, proving the bounds.
+\end{proof}
+
+For $R>1$ use the logarithmic cutoff
+\begin{equation}\label{cut}
+  \chi_R(z)=
+  \begin{cases}
+    1,&|z|\le R,\\
+    \log(R^2/|z|)/\log R,& R<|z|<R^2,\\
+    0,& |z|\ge R^2 .
+  \end{cases}
+\end{equation}
+Then $\norm{\nabla\chi_R}_2^2=2\pi/\log R$. Our trial density is
+\begin{equation}\label{trial}
+  \varphi_R(X(z))=\frac{\chi_R(z)}{a(z)},\qquad
+  \norm{\varphi_R}_{L^2(\Sigma)}^2=\int_{\R^2}\chi_R^2\dd z .
+\end{equation}
+This choice leaves exactly one factor of $a$ per endpoint in
+\eqref{yuk}. Each factor will turn a line parameter into arclength.
+
+\section{Chords and a line average}
+
+Write $d(z,z')=|X(z)-X(z')|$. The image of the straight segment
+from $z$ to $z'$ has length
+\[
+  \ell(z,z')=|z-z'|\int_0^1 a((1-u)z+uz')\dd u.
+\]
+Since $d\le\ell$ and $G_\kappa$ is decreasing, the quantity
+\begin{equation}\label{compare}
+   M_R=\iint_{\R^2\times\R^2}
+     G_\kappa(\ell(z,z'))\chi_R(z)\chi_R(z')a(z)a(z')\dd z\dd z'
+\end{equation}
+is at most $\mathcal B_\kappa[\varphi_R]$.
+
+\begin{lemma}\label{gain}
+If $h\not\equiv0$, there is $c>0$, independent of large $R$, such that
+$\mathcal B_\kappa[\varphi_R]\ge M_R+c$.
+\end{lemma}
+\begin{proof}
+The height $X_3$ has absolute value at least $\eta>0$ in a neighborhood
+of some $z_0$. Choose two small disjoint closed disks $U,V$ of positive
+radius centered at $z_0\pm v$ for a sufficiently large vector $v$, so
+both disks map to the planar end and all midpoints $(z+z')/2$ for
+$(z,z')\in U\times V$ lie in that neighborhood. The endpoints have
+height zero. Traveling via the image of the midpoint therefore gives
+\[
+  \ell(z,z')\ge \sqrt{d(z,z')^2+4\eta^2}.
+\]
+Indeed, reflect the second leg of the broken path across the horizontal
+plane through the image of the midpoint and apply the triangle
+inequality. On this compact product $d$ lies in a compact subinterval
+of $(0,\infty)$, so
+$G_\kappa(d)-G_\kappa(\sqrt{d^2+4\eta^2})$ has a positive minimum $m$.
+For large $R$ the cutoff is one on both disks. The excess on $U\times V$
+alone is at least $ma_-^2|U||V|$, and it is nonnegative elsewhere.
+\end{proof}
+
+To evaluate $M_R$, parametrize lines by
+$e=(\cos\theta,\sin\theta)$, $0\le\theta<\pi$,
+$e^\perp=(-\sin\theta,\cos\theta)$ and $p\in\R$.
+Put $z=p e^\perp+t e$ and $z'=p e^\perp+t'e$. The pair measure is
+\begin{equation}\label{lines}
+  \dd z\dd z'=|t'-t|\dd t\dd t'\dd p\dd\theta .
+\end{equation}
+In fact $z'-z=(t'-t)e$ uses a signed polar radius on a half-circle,
+so each distinct ordered pair is counted once. For fixed $\theta,p$ set
+\[
+   s(t)=\int_0^t a(p e^\perp+v e)\dd v,\qquad
+   z_s=p e^\perp+t(s)e,\qquad
+   b(s)=\frac{1}{a(z_s)},\qquad F(s)=\chi_R(z_s).
+\]
+Here $t(s)$ is the inverse, which exists on $\R$ by \eqref{metric}.
+The dependence on $p,\theta$ is suppressed. Writing $s'=s(t')=s+L$,
+we have $\ell=|L|$, $\dd s=a(z)\dd t$, $\dd s'=a(z')\dd t'$ and
+\begin{equation}\label{average}
+   \frac{|t'-t|}{|L|}=\int_0^1 b(s+uL)\dd u=:A_L b(s),\qquad L\ne 0.
+\end{equation}
+Combining \eqref{lines} and \eqref{average} gives the exact identity
+\begin{equation}\label{M}
+  M_R=\frac1{4\pi}\int_0^\pi\int_\R e^{-\kappa|L|}
+               J_\theta(L)\dd L\dd\theta,\qquad
+ J_\theta(L)=\int_{\R^2}F(s)F(s+L)A_L b(s)\dd s\dd p .
+\end{equation}
+All these changes of variables apply directly to nonnegative integrands.
+The factor $|t'-t|$ in \eqref{lines} and the denominator in
+$G_\kappa$ are both essential for the average in \eqref{average}.
+
+\section{Recovery of the flat threshold}
+
+The error must tend to zero before division by $\norm{\varphi_R}_2^2$,
+since the positive excess in Lemma~\ref{gain} is fixed. All norms
+in the next lemma use $\mathrm ds\,\mathrm dp$ at fixed $\theta$.
+
+\begin{lemma}\label{recovery}
+Let $N_R=\int_{\R^2}\chi_R(z)^2\dd z$. For every direction,
+\[
+  |J_\theta(L)-N_R|
+  \le |L|\norm{b-1}_2\norm{\partial_s F}_2
+    +\tfrac12 L^2\norm{\partial_s F}_2^2.
+\]
+Consequently
+\begin{equation}\label{absolute}
+ \left|M_R-\frac{N_R}{2\kappa}\right|
+ \le
+ \frac{\sqrt{a_+/a_-}}{2\kappa^2}
+ \norm{a^{-1}-1}_{L^2(\R^2)}\norm{\nabla\chi_R}_{L^2(\R^2)}
+ +\frac{1}{2a_-\kappa^3}\norm{\nabla\chi_R}_{L^2(\R^2)}^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Insert \eqref{average} into \eqref{M} and translate $s$ by $uL$.
+Using $b(s)\dd s=\dd t$, we obtain
+\begin{align}
+ J_\theta(L)&=\int_0^1\int_{\R^2}
+   b(s)F(s-uL)F(s+(1-u)L)\dd s\dd p\dd u,\label{trans}\\
+ N_R&=\int_{\R^2}b(s)F(s)^2\dd s\dd p.\notag
+\end{align}
+In the difference split $b=1+(b-1)$. The constant part, for every $u$,
+is exactly
+\[
+ \int_{\R^2}\big[F(s-uL)F(s+(1-u)L)-F(s)^2\big]\dd s\dd p
+ =-\tfrac12\norm{F(\cdot+L)-F}_2^2
+\]
+by translation invariance in $s$. Its absolute value is bounded by
+$\tfrac12 L^2\norm{\partial_s F}_2^2$. For the other part, $0\le F\le1$
+and the one-dimensional Sobolev translation estimate give
+\begin{align*}
+ \norm{F(\cdot-uL)F(\cdot+(1-u)L)-F^2}_2
+ &\le \norm{F(\cdot-uL)-F}_2+\norm{F(\cdot+(1-u)L)-F}_2\\
+ &\le |L|\norm{\partial_s F}_2 .
+\end{align*}
+Pairing with $b-1$ by Cauchy--Schwarz proves the first inequality.
+The norms are finite and controlled independently of $\theta$, because
+\begin{align*}
+ \norm{b-1}_2^2
+  &=\int_{\R^2}|a(z)^{-1}-1|^2a(z)\dd z
+      \le a_+\norm{a^{-1}-1}_{L^2(\R^2)}^2,\\
+ \norm{\partial_s F}_2^2
+  &=\int_{\R^2}\frac{|e\cdot\nabla\chi_R(z)|^2}{a(z)}\dd z
+      \le a_-^{-1}\norm{\nabla\chi_R}_{L^2(\R^2)}^2 .
+\end{align*}
+The derivative formula holds almost everywhere since $\chi_R$ is
+Lipschitz. Finally, the zeroth, first absolute and second moments of
+$e^{-\kappa|L|}\dd L$ are $2/\kappa$, $2/\kappa^2$ and $4/\kappa^3$.
+Integrating over the half-circle in \eqref{M} contributes the factor
+$\pi/(4\pi)=1/4$. This proves~\eqref{absolute}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix the surface and the coupling. Lemmas~\ref{gain} and \ref{recovery},
+together with \eqref{cut} and \eqref{trial}, give
+\[
+ \mathcal B_\kappa[\varphi_R]
+      -\frac{\norm{\varphi_R}_{L^2(\Sigma)}^2}{2\kappa}
+  \ \ge\ c-O\big((\log R)^{-1/2}\big)-O\big((\log R)^{-1}\big).
+\]
+The right-hand side is positive for some finite $R$ since $c>0$.
+Lemma~\ref{criterion} gives a bound state below the essential spectrum.
+\end{proof}
+
+\section{Binding energy and spatial localization}
+
+The comparison also quantifies trapping. Choose $U,V$ as in
+Lemma~\ref{gain}, put $c=ma_-^2|U||V|$, and take $R>1$ large enough
+that $U\cup V\subset\{|z|\le R\}$ and the right side of
+\eqref{absolute} is at most $c/2$. This choice only uses the chart,
+the deformation and the interaction strength. Write $E_0$ for
+the lowest eigenvalue.
+\begin{corollary}\label{loc}
+With the above choices,
+\[
+  -\kappa^2-E_0\ \ge\ \frac{\alpha\kappa^2 c}{2\pi R^4}>0.
+\]
+Every eigenfunction $\psi$ with energy $E<-\kappa^2$ satisfies
+$e^{\gamma |x|}\psi\in L^2(\R^3)$ whenever
+$0<\gamma<\sqrt{-\kappa^2-E}$.
+\end{corollary}
+\begin{proof}
+In Lemma~\ref{criterion} take $\varphi=\varphi_R$. We have
+$B\ge N_R/\alpha+c/2$, $B\ge\kappa^2\norm v_2^2$ and
+$N_R\le\pi R^4$. The Rayleigh bound therefore gives
+\[
+ -\kappa^2-E_0\ge\frac{B}{\norm v_2^2}
+ \left(\frac{\alpha B}{N_R}-1\right)
+ \ge \frac{\alpha\kappa^2 c}{2\pi R^4}.
+\]
+
+For localization, take a smooth radial cutoff $\zeta$ that vanishes on
+a ball containing both surface patches where the forms differ, and is one
+outside a larger ball. Put $W_n(x)=\zeta(x)e^{\gamma\min(|x|,n)}$.
+Testing the weak eigenvalue equation with $W_n^2\psi$ and taking
+real parts cancels the surface term in the product rule. Thus
+\[
+  (-\kappa^2-E)\norm{W_n\psi}_2^2
+  \le q_{\alpha,\beta}[W_n\psi]-E\norm{W_n\psi}_2^2
+  =\int_{\R^3}|\nabla W_n|^2|\psi|^2\dd x.
+\]
+The inequality uses the flat lower bound on the support of $W_n$.
+Outside the transition annulus $|\nabla W_n|\le\gamma W_n$.
+On that fixed annulus the gradients are bounded uniformly in $n$.
+The right side is therefore at most $\gamma^2\norm{W_n\psi}_2^2+C$.
+Absorb the first term and apply monotone convergence.
+\end{proof}
+
+\begin{corollary}\label{overhang}
+Let $\Sigma$ be a properly embedded $C^2$ surface in $\R^3$,
+homeomorphic to the plane and coinciding with a plane outside
+a compact set. If $\Sigma$ differs from that plane, then for every
+$\alpha>0$ the operator defined by \eqref{form} has an eigenvalue
+below $-\alpha^2/4$. Corollary~\ref{loc} applies as well.
+\end{corollary}
+\begin{proof}
+Move the plane to height zero by a rigid motion. Cover the compact
+part of $\Sigma$ by finitely many patches, each a graph after a
+rotation. The same trace estimates on these patches, together with
+the flat estimate on the end, give closedness and the compact form
+comparison of Section~2. The one-point compactification is still
+a topological sphere. Choose the orientation agreeing with the
+horizontal complex coordinate on the end. The proof of
+Lemma~\ref{chart} applies in the local graph coordinates, so
+\eqref{metric} and \eqref{end} hold. The surface has a point of
+nonzero height, since an embedded boundaryless surface contained
+in a plane is open there and properness makes it closed.
+Thus the two disks of Lemma~\ref{gain} exist. The line comparison,
+threshold estimate and localization proof now apply unchanged.
+\end{proof}
+
+\paragraph{Scope.}
+The result answers the existence question in \cite[\S1.2]{EKL}
+for its full class of graph deformations. For $h=0$ the strict
+gain disappears and separation of variables gives no discrete spectrum.
+The proof uses the exact planar end in \eqref{end}. It leaves open
+the general geometry allowed by Exner's broader question and does
+not determine the number of bound states or the sharp binding energy.
+
+\begin{thebibliography}{9}
+\bibitem{Exner}
+P.~Exner, \emph{Leaky quantum graphs: a review},
+in \emph{Analysis on Graphs and Its Applications},
+Proc. Sympos. Pure Math. \textbf{77}, Amer. Math. Soc. (2008),
+523--564. \arx{0710.5903}, \S7.5.
+
+\bibitem{EKL}
+P.~Exner, S.~Kondej and V.~Lotoreichik,
+\emph{Asymptotics of the bound state induced by
+$\delta$-interaction supported on a weakly deformed plane},
+J. Math. Phys. \textbf{59} (2018), 013501.
+\arx{1703.10854}, \S\S1.2--1.3.
+
+\bibitem{KK}
+D.~Krej\v{c}i\v{r}\'{\i}k and J.~K\v{r}\'{\i}\v{z},
+\emph{Bound states in soft quantum layers},
+Publ. Res. Inst. Math. Sci. \textbf{60} (2024), 741--766.
+\href{https://doi.org/10.4171/PRIMS/60-4-4}{doi:10.4171/PRIMS/60-4-4}.
+
+\bibitem{HS}
+\emph{Planar Hot Spots Without Boundary Regularity},
+unpublished manuscript, revision~3.
+\end{thebibliography}
+\end{document}
